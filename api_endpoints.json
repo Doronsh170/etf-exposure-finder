@@ -1,0 +1,52 @@
+[
+  {
+    "Use_Case": "Stock ticker → ETFs holding it",
+    "Provider": "Financial Modeling Prep",
+    "Endpoint_Template": "https://financialmodelingprep.com/stable/etf/asset-exposure?symbol={STOCK_TICKER}&apikey={API_KEY}",
+    "Input": "Stock ticker, e.g. NVDA",
+    "Main_Output_Fields": "ETF symbol, asset symbol, shares, market value, weightPercentage",
+    "Cache_Policy": "Cache 24h; holdings do not need intraday refresh",
+    "Source_URL": "https://site.financialmodelingprep.com/developer/docs/stable/etf-asset-exposure",
+    "Notes": "This is the key endpoint for the user's stock-to-ETF-weight requirement."
+  },
+  {
+    "Use_Case": "ETF → holdings",
+    "Provider": "Financial Modeling Prep",
+    "Endpoint_Template": "https://financialmodelingprep.com/stable/etf/holdings?symbol={ETF_TICKER}&apikey={API_KEY}",
+    "Input": "ETF ticker, e.g. SMH",
+    "Main_Output_Fields": "Holding symbol/name, ISIN/CUSIP if available, shares, market value, weightPercentage",
+    "Cache_Policy": "Cache 24h",
+    "Source_URL": "https://site.financialmodelingprep.com/developer/docs/stable/holdings",
+    "Notes": "Needed when user clicks an ETF and wants top holdings."
+  },
+  {
+    "Use_Case": "ETF → sector weights",
+    "Provider": "Financial Modeling Prep",
+    "Endpoint_Template": "https://financialmodelingprep.com/stable/etf/sector-weightings?symbol={ETF_TICKER}&apikey={API_KEY}",
+    "Input": "ETF ticker, e.g. QQQ",
+    "Main_Output_Fields": "Sector name, sector weight",
+    "Cache_Policy": "Cache 24h",
+    "Source_URL": "https://site.financialmodelingprep.com/developer/docs/stable/sector-weighting",
+    "Notes": "Needed for ETF sector breakdown."
+  },
+  {
+    "Use_Case": "ETF → info",
+    "Provider": "Financial Modeling Prep",
+    "Endpoint_Template": "https://financialmodelingprep.com/stable/etf/info?symbol={ETF_TICKER}&apikey={API_KEY}",
+    "Input": "ETF ticker, e.g. SPY",
+    "Main_Output_Fields": "Fund name, expense ratio, AUM, issuer/category if available",
+    "Cache_Policy": "Cache 24h",
+    "Source_URL": "https://site.financialmodelingprep.com/developer/docs/stable/information",
+    "Notes": "Needed for better display and filtering."
+  },
+  {
+    "Use_Case": "ETF universe refresh",
+    "Provider": "Nasdaq Trader",
+    "Endpoint_Template": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt + https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+    "Input": "None",
+    "Main_Output_Fields": "Ticker, security name, exchange/listing source, ETF flag, test issue",
+    "Cache_Policy": "Refresh daily or weekly",
+    "Source_URL": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+    "Notes": "Filter ETF=Y and Test Issue=N."
+  }
+]

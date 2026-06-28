@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-06-28T10:16:45.924564+00:00",
+  "source_workbook": "ETF_Exposure_Finder_Data_Workbook_CORRECTED.xlsx",
+  "universe_count": 5421,
+  "sector_map_count": 158,
+  "nasdaq_listed_count": 1243,
+  "other_listed_count": 4178,
+  "current_scope": "Static MVP: sector/theme/ETF search. Stock-to-ETF holdings weights require API integration in phase 2."
+}

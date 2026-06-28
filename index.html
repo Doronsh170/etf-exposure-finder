@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETF Exposure Finder</title>
+  <meta name="description" content="חיפוש ETF לפי סקטור, תמה או סימבול, מבוסס על יקום ETF/ETP אמריקאי ומיפוי תמות מעשי.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ETF Exposure Finder</div>
+        <h1>מצא ETF לפי סקטור, תמה או סימבול</h1>
+        <p>גרסת MVP סטטית: חיפוש מהיר מתוך יקום ETF/ETP אמריקאי ומפת תמות למסחר. חיפוש מניה לפי אחזקות ומשקל יתווסף בשלב API.</p>
+      </div>
+      <div class="hero-card" id="statsCard">
+        <span>טוען נתונים...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-panel" aria-label="חיפוש">
+        <div class="search-row">
+          <input id="searchInput" type="search" autocomplete="off" placeholder="לדוגמה: שבבים, תוכנה, קריפטו, SMH, QQQ" autofocus>
+          <button id="clearBtn" type="button">ניקוי</button>
+        </div>
+        <div class="quick-tags" id="quickTags" aria-label="חיפושים מהירים"></div>
+        <div class="mode-note" id="modeNote">הקלד סקטור, תמה או סימבול ETF.</div>
+      </section>
+
+      <section class="controls" aria-label="פילטרים">
+        <label>
+          סוג
+          <select id="typeFilter">
+            <option value="">הכל</option>
+          </select>
+        </label>
+        <label>
+          בורסה
+          <select id="exchangeFilter">
+            <option value="">הכל</option>
+          </select>
+        </label>
+        <label class="checkbox-label">
+          <input id="curatedOnly" type="checkbox">
+          רק ETF ממופים לתמות
+        </label>
+      </section>
+
+      <section class="summary-grid" id="summaryGrid"></section>
+
+      <section class="results-section">
+        <div class="section-title">
+          <h2 id="resultTitle">תוצאות</h2>
+          <span id="resultCount"></span>
+        </div>
+        <div id="results" class="results-grid"></div>
+      </section>
+
+      <section class="universe-section">
+        <details>
+          <summary>טבלת Universe מלאה</summary>
+          <div class="table-toolbar">
+            <span>מציג עד 300 תוצאות כדי לשמור על מהירות.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>סימבול</th>
+                  <th>שם</th>
+                  <th>סוג</th>
+                  <th>בורסה</th>
+                  <th>TradingView</th>
+                </tr>
+              </thead>
+              <tbody id="universeTable"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="phase-two">
+        <h2>שלב 2: מניה → ETF שמחזיקים אותה + משקל</h2>
+        <p>הקובץ הנוכחי לא כולל אחזקות בזמן אמת. בשביל NVDA → באילו ETF היא נמצאת ומה המשקל, צריך לחבר API. המבנה כבר מוכן בקובץ הפרויקט.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "Rule_Name": "High exposure",
+    "Condition": "stock_weight_pct >= 5",
+    "Output_Label": "High",
+    "Interpretation": "The stock is a major driver of the ETF",
+    "Display_Action": "Show near top, strong visual tag",
+    "Notes": "Especially relevant for thematic/sector ETFs."
+  },
+  {
+    "Rule_Name": "Medium exposure",
+    "Condition": "2 <= stock_weight_pct < 5",
+    "Output_Label": "Medium",
+    "Interpretation": "Meaningful position but not dominant",
+    "Display_Action": "Show after High",
+    "Notes": ""
+  },
+  {
+    "Rule_Name": "Low exposure",
+    "Condition": "0.5 <= stock_weight_pct < 2",
+    "Output_Label": "Low",
+    "Interpretation": "Stock exists in ETF, but not a main driver",
+    "Display_Action": "Show collapsed or lower priority",
+    "Notes": ""
+  },
+  {
+    "Rule_Name": "Tiny exposure",
+    "Condition": "stock_weight_pct < 0.5",
+    "Output_Label": "Tiny",
+    "Interpretation": "Usually not useful for trading context",
+    "Display_Action": "Hide by default unless user expands",
+    "Notes": ""
+  },
+  {
+    "Rule_Name": "Leveraged / inverse caution",
+    "Condition": "Exposure_Type_Heuristic contains Leveraged or Inverse",
+    "Output_Label": "Trading instrument",
+    "Interpretation": "Use as tactical daily instrument, not normal fund exposure",
+    "Display_Action": "Add warning tag",
+    "Notes": ""
+  },
+  {
+    "Rule_Name": "ETF relevance score",
+    "Condition": "priority + stock_weight_pct + AUM + average volume",
+    "Output_Label": "Score",
+    "Interpretation": "Sort stock-to-ETF results by practical relevance",
+    "Display_Action": "Sort descending by score",
+    "Notes": "Use weight first if live liquidity data is missing."
+  }
+]
